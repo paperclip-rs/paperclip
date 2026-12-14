@@ -297,6 +297,42 @@ impl_type_simple!(
     DataType::String,
     DataTypeFormat::Other //ISO 8601
 );
+#[cfg(feature = "jiff1")]
+impl_type_simple!(
+    jiff1_dep::Timestamp,
+    DataType::String,
+    DataTypeFormat::DateTime
+);
+#[cfg(feature = "jiff1")]
+impl_type_simple!(
+    jiff1_dep::ZonedDateTime,
+    DataType::String,
+    DataTypeFormat::Other //RFC 9557
+);
+#[cfg(feature = "jiff1")]
+impl_type_simple!(
+    jiff1_dep::civil::DateTime,
+    DataType::String,
+    DataTypeFormat::Other //2024-06-19T15:22:45
+);
+#[cfg(feature = "jiff1")]
+impl_type_simple!(
+    jiff1_dep::civil::Date,
+    DataType::String,
+    DataTypeFormat::Date
+);
+#[cfg(feature = "jiff1")]
+impl_type_simple!(
+    jiff1_dep::civil::Time,
+    DataType::String,
+    DataTypeFormat::Other //15:22:45
+);
+#[cfg(feature = "jiff1")]
+impl_type_simple!(
+    jiff1_dep::Span,
+    DataType::String,
+    DataTypeFormat::Other //ISO 8601
+);
 #[cfg(feature = "chrono")]
 impl_type_simple!(
     chrono::NaiveDateTime,
