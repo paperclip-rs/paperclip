@@ -30,7 +30,7 @@ build:
 	cargo build --all --features "actix4 cli cli-ng chrono url uuid swagger-ui v3"
 
 test:
-	cargo test --all --features "actix4 cli chrono uuid swagger-ui rapidoc actix4-validator"
+	cargo test --all --features "actix4 cli chrono jiff01 jiff1 uuid swagger-ui rapidoc actix4-validator"
 
 	# We test this one separately as it affects the generated spec, which'd fail the other tests
 	cargo test test_module_path_in_definition_name --features "actix4 cli chrono uuid swagger-ui rapidoc path-in-definition actix4-validator"
