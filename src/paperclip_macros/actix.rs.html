@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `macros/src/actix.rs`."><title>actix.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-17e0aaed.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="paperclip_macros" data-themes="" data-resource-suffix="" data-rustdoc-version="1.97.0-nightly (e22c616e4 2026-04-19)" data-channel="nightly" data-search-js="search-b5634cc7.js" data-stringdex-js="stringdex-2da4960a.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-aa4d37ac.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-f7c3ffd8.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">paperclip_macros/</div>actix.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Convenience macros for the [actix-web](https://github.com/paperclip-rs/paperclip/tree/master/plugins/actix-web)
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `macros/src/actix.rs`."><title>actix.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="paperclip_macros" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (995a63205 2026-12-14)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">paperclip_macros/</div>actix.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Convenience macros for the [actix-web](https://github.com/paperclip-rs/paperclip/tree/master/plugins/actix-web)
 <a href=#2 id=2 data-nosnippet>2</a>//! OpenAPI plugin (exposed by paperclip with `actix` feature).
 <a href=#3 id=3 data-nosnippet>3</a>
 <a href=#4 id=4 data-nosnippet>4</a></span><span class="kw">use </span>heck::<span class="kw-2">*</span>;
@@ -243,10 +243,10 @@
 <a href=#243 id=243 data-nosnippet>243</a>        .params
 <a href=#244 id=244 data-nosnippet>244</a>        .pairs()
 <a href=#245 id=245 data-nosnippet>245</a>        .filter_map(|pair| <span class="kw">match </span>pair {
-<a href=#246 id=246 data-nosnippet>246</a>            Pair::Punctuated(syn::GenericParam::Type(<span class="kw">gen</span>), punct) =&gt; {
-<a href=#247 id=247 data-nosnippet>247</a>                <span class="prelude-val">Some</span>(Pair::new(<span class="kw">gen</span>.ident.clone(), <span class="prelude-val">Some</span>(<span class="kw-2">*</span>punct)))
+<a href=#246 id=246 data-nosnippet>246</a>            Pair::Punctuated(syn::GenericParam::Type(gen), punct) =&gt; {
+<a href=#247 id=247 data-nosnippet>247</a>                <span class="prelude-val">Some</span>(Pair::new(gen.ident.clone(), <span class="prelude-val">Some</span>(<span class="kw-2">*</span>punct)))
 <a href=#248 id=248 data-nosnippet>248</a>            }
-<a href=#249 id=249 data-nosnippet>249</a>            Pair::End(syn::GenericParam::Type(<span class="kw">gen</span>)) =&gt; <span class="prelude-val">Some</span>(Pair::new(<span class="kw">gen</span>.ident.clone(), <span class="prelude-val">None</span>)),
+<a href=#249 id=249 data-nosnippet>249</a>            Pair::End(syn::GenericParam::Type(gen)) =&gt; <span class="prelude-val">Some</span>(Pair::new(gen.ident.clone(), <span class="prelude-val">None</span>)),
 <a href=#250 id=250 data-nosnippet>250</a>            <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
 <a href=#251 id=251 data-nosnippet>251</a>        })
 <a href=#252 id=252 data-nosnippet>252</a>        .collect()
@@ -587,7 +587,7 @@
 <a href=#587 id=587 data-nosnippet>587</a>        },
 <a href=#588 id=588 data-nosnippet>588</a>    );
 <a href=#589 id=589 data-nosnippet>589</a>
-<a href=#590 id=590 data-nosnippet>590</a>    <span class="kw">let gen </span>= <span class="macro">quote!</span> {
+<a href=#590 id=590 data-nosnippet>590</a>    <span class="kw">let </span>gen = <span class="macro">quote!</span> {
 <a href=#591 id=591 data-nosnippet>591</a>        #item_ast
 <a href=#592 id=592 data-nosnippet>592</a>
 <a href=#593 id=593 data-nosnippet>593</a>        <span class="kw">impl </span>#impl_generics paperclip::v2::schema::Apiv2Errors <span class="kw">for </span>#name #ty_generics #where_clause {
@@ -601,7 +601,7 @@
 <a href=#601 id=601 data-nosnippet>601</a>        }
 <a href=#602 id=602 data-nosnippet>602</a>    };
 <a href=#603 id=603 data-nosnippet>603</a>
-<a href=#604 id=604 data-nosnippet>604</a>    <span class="kw">gen</span>.into()
+<a href=#604 id=604 data-nosnippet>604</a>    gen.into()
 <a href=#605 id=605 data-nosnippet>605</a>}
 <a href=#606 id=606 data-nosnippet>606</a>
 <a href=#607 id=607 data-nosnippet>607</a><span class="doccomment">/// Actual parser and emitter for `emit_v2_errors_overlay` macro.
@@ -675,7 +675,7 @@
 <a href=#675 id=675 data-nosnippet>675</a>            stream
 <a href=#676 id=676 data-nosnippet>676</a>        });
 <a href=#677 id=677 data-nosnippet>677</a>
-<a href=#678 id=678 data-nosnippet>678</a>    <span class="kw">let gen </span>= <span class="macro">quote!</span> {
+<a href=#678 id=678 data-nosnippet>678</a>    <span class="kw">let </span>gen = <span class="macro">quote!</span> {
 <a href=#679 id=679 data-nosnippet>679</a>        #item_ast
 <a href=#680 id=680 data-nosnippet>680</a>
 <a href=#681 id=681 data-nosnippet>681</a>        <span class="kw">impl </span>std::fmt::Display <span class="kw">for </span>#name {
@@ -705,7 +705,7 @@
 <a href=#705 id=705 data-nosnippet>705</a>        }
 <a href=#706 id=706 data-nosnippet>706</a>    };
 <a href=#707 id=707 data-nosnippet>707</a>
-<a href=#708 id=708 data-nosnippet>708</a>    <span class="kw">gen</span>.into()
+<a href=#708 id=708 data-nosnippet>708</a>    gen.into()
 <a href=#709 id=709 data-nosnippet>709</a>}
 <a href=#710 id=710 data-nosnippet>710</a>
 <a href=#711 id=711 data-nosnippet>711</a><span class="kw">fn </span>extract_rename(attrs: <span class="kw-2">&amp;</span>[Attribute]) -&gt; <span class="prelude-ty">Option</span>&lt;String&gt; {
@@ -939,7 +939,7 @@
 <a href=#939 id=939 data-nosnippet>939</a>        schema.name = <span class="prelude-val">Some</span>(<span class="self">Self</span>::__paperclip_schema_name());
 <a href=#940 id=940 data-nosnippet>940</a>    };
 <a href=#941 id=941 data-nosnippet>941</a>
-<a href=#942 id=942 data-nosnippet>942</a>    <span class="kw">let gen </span>= <span class="macro">quote!</span> {
+<a href=#942 id=942 data-nosnippet>942</a>    <span class="kw">let </span>gen = <span class="macro">quote!</span> {
 <a href=#943 id=943 data-nosnippet>943</a>        <span class="kw">impl </span>#impl_generics #name #ty_generics #where_clause {
 <a href=#944 id=944 data-nosnippet>944</a>            #paperclip_schema_name_def
 <a href=#945 id=945 data-nosnippet>945</a>        }
@@ -970,7 +970,7 @@
 <a href=#970 id=970 data-nosnippet>970</a>        #opt_impl
 <a href=#971 id=971 data-nosnippet>971</a>    };
 <a href=#972 id=972 data-nosnippet>972</a>
-<a href=#973 id=973 data-nosnippet>973</a>    <span class="kw">gen</span>.into()
+<a href=#973 id=973 data-nosnippet>973</a>    gen.into()
 <a href=#974 id=974 data-nosnippet>974</a>}
 <a href=#975 id=975 data-nosnippet>975</a>
 <a href=#976 id=976 data-nosnippet>976</a><span class="doccomment">/// Actual parser and emitter for `Apiv2Security` derive macro.
@@ -1160,7 +1160,7 @@
 <a href=#1160 id=1160 data-nosnippet>1160</a>        }
 <a href=#1161 id=1161 data-nosnippet>1161</a>    };
 <a href=#1162 id=1162 data-nosnippet>1162</a>
-<a href=#1163 id=1163 data-nosnippet>1163</a>    <span class="kw">let gen </span>= <span class="kw">if let </span>(<span class="prelude-val">Some</span>(def_block), <span class="prelude-val">Some</span>(def_name)) = (security_def, security_def_name) {
+<a href=#1163 id=1163 data-nosnippet>1163</a>    <span class="kw">let </span>gen = <span class="kw">if let </span>(<span class="prelude-val">Some</span>(def_block), <span class="prelude-val">Some</span>(def_name)) = (security_def, security_def_name) {
 <a href=#1164 id=1164 data-nosnippet>1164</a>        <span class="macro">quote!</span> {
 <a href=#1165 id=1165 data-nosnippet>1165</a>            <span class="kw">impl </span>#impl_generics paperclip::v2::schema::Apiv2Schema <span class="kw">for </span>#name #ty_generics #where_clause {
 <a href=#1166 id=1166 data-nosnippet>1166</a>                <span class="kw">fn </span>name() -&gt; <span class="prelude-ty">Option</span>&lt;String&gt; {
@@ -1178,7 +1178,7 @@
 <a href=#1178 id=1178 data-nosnippet>1178</a>        <span class="macro">quote!</span> {}
 <a href=#1179 id=1179 data-nosnippet>1179</a>    };
 <a href=#1180 id=1180 data-nosnippet>1180</a>
-<a href=#1181 id=1181 data-nosnippet>1181</a>    <span class="kw">gen</span>.into()
+<a href=#1181 id=1181 data-nosnippet>1181</a>    gen.into()
 <a href=#1182 id=1182 data-nosnippet>1182</a>}
 <a href=#1183 id=1183 data-nosnippet>1183</a>
 <a href=#1184 id=1184 data-nosnippet>1184</a><span class="doccomment">/// Actual parser and emitter for `Apiv2Header` derive macro.
@@ -1385,7 +1385,7 @@
 <a href=#1385 id=1385 data-nosnippet>1385</a>        header_definitions.push(def_block);
 <a href=#1386 id=1386 data-nosnippet>1386</a>    }
 <a href=#1387 id=1387 data-nosnippet>1387</a>
-<a href=#1388 id=1388 data-nosnippet>1388</a>    <span class="kw">let gen </span>= <span class="macro">quote!</span> {
+<a href=#1388 id=1388 data-nosnippet>1388</a>    <span class="kw">let </span>gen = <span class="macro">quote!</span> {
 <a href=#1389 id=1389 data-nosnippet>1389</a>        <span class="kw">impl </span>#impl_generics paperclip::v2::schema::Apiv2Schema <span class="kw">for </span>#name #ty_generics #where_clause {
 <a href=#1390 id=1390 data-nosnippet>1390</a>            <span class="kw">fn </span>header_parameter_schema() -&gt; Vec&lt;paperclip::v2::models::Parameter&lt;paperclip::v2::models::DefaultSchemaRaw&gt;&gt; {
 <a href=#1391 id=1391 data-nosnippet>1391</a>                <span class="macro">vec!</span>[
@@ -1397,7 +1397,7 @@
 <a href=#1397 id=1397 data-nosnippet>1397</a>        #opt_impl
 <a href=#1398 id=1398 data-nosnippet>1398</a>    };
 <a href=#1399 id=1399 data-nosnippet>1399</a>
-<a href=#1400 id=1400 data-nosnippet>1400</a>    <span class="kw">gen</span>.into()
+<a href=#1400 id=1400 data-nosnippet>1400</a>    gen.into()
 <a href=#1401 id=1401 data-nosnippet>1401</a>}
 <a href=#1402 id=1402 data-nosnippet>1402</a>
 <a href=#1403 id=1403 data-nosnippet>1403</a><span class="kw">fn </span>quote_option(value: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>String&gt;) -&gt; proc_macro2::TokenStream {
@@ -1496,7 +1496,7 @@
 <a href=#1496 id=1496 data-nosnippet>1496</a>            <span class="kw">let </span>docs = extract_documentation(<span class="kw-2">&amp;</span>field.attrs);
 <a href=#1497 id=1497 data-nosnippet>1497</a>            <span class="kw">let </span>docs = docs.trim();
 <a href=#1498 id=1498 data-nosnippet>1498</a>
-<a href=#1499 id=1499 data-nosnippet>1499</a>            <span class="kw">let gen </span>= <span class="kw">if </span>!SerdeFlatten::exists(<span class="kw-2">&amp;</span>field.attrs) {
+<a href=#1499 id=1499 data-nosnippet>1499</a>            <span class="kw">let </span>gen = <span class="kw">if </span>!SerdeFlatten::exists(<span class="kw-2">&amp;</span>field.attrs) {
 <a href=#1500 id=1500 data-nosnippet>1500</a>                <span class="comment">// this is really not what we'd want to do because that's not how the
 <a href=#1501 id=1501 data-nosnippet>1501</a>                // deserialized struct will be like, ideally we want an actual tuple
 <a href=#1502 id=1502 data-nosnippet>1502</a>                // this type should therefore not be used for anything else than `Path`
@@ -1521,7 +1521,7 @@
 <a href=#1521 id=1521 data-nosnippet>1521</a>                })
 <a href=#1522 id=1522 data-nosnippet>1522</a>            };
 <a href=#1523 id=1523 data-nosnippet>1523</a>
-<a href=#1524 id=1524 data-nosnippet>1524</a>            props_gen.extend(<span class="kw">gen</span>);
+<a href=#1524 id=1524 data-nosnippet>1524</a>            props_gen.extend(gen);
 <a href=#1525 id=1525 data-nosnippet>1525</a>        }
 <a href=#1526 id=1526 data-nosnippet>1526</a>    }
 <a href=#1527 id=1527 data-nosnippet>1527</a>}
@@ -1658,7 +1658,7 @@
 <a href=#1658 id=1658 data-nosnippet>1658</a>            <span class="macro">quote!</span>({})
 <a href=#1659 id=1659 data-nosnippet>1659</a>        };
 <a href=#1660 id=1660 data-nosnippet>1660</a>
-<a href=#1661 id=1661 data-nosnippet>1661</a>        <span class="kw">let gen </span>= <span class="kw">if </span>!SerdeFlatten::exists(<span class="kw-2">&amp;</span>field.attrs) {
+<a href=#1661 id=1661 data-nosnippet>1661</a>        <span class="kw">let </span>gen = <span class="kw">if </span>!SerdeFlatten::exists(<span class="kw-2">&amp;</span>field.attrs) {
 <a href=#1662 id=1662 data-nosnippet>1662</a>            <span class="macro">quote!</span>({
 <a href=#1663 id=1663 data-nosnippet>1663</a>                <span class="kw">let </span><span class="kw-2">mut </span>s = #ty_ref::raw_schema();
 <a href=#1664 id=1664 data-nosnippet>1664</a>                <span class="kw">if </span>!#docs.is_empty() {
@@ -1684,7 +1684,7 @@
 <a href=#1684 id=1684 data-nosnippet>1684</a>            })
 <a href=#1685 id=1685 data-nosnippet>1685</a>        };
 <a href=#1686 id=1686 data-nosnippet>1686</a>
-<a href=#1687 id=1687 data-nosnippet>1687</a>        props_gen.extend(<span class="kw">gen</span>);
+<a href=#1687 id=1687 data-nosnippet>1687</a>        props_gen.extend(gen);
 <a href=#1688 id=1688 data-nosnippet>1688</a>    }
 <a href=#1689 id=1689 data-nosnippet>1689</a>}
 <a href=#1690 id=1690 data-nosnippet>1690</a>
@@ -2055,12 +2055,12 @@
 <a href=#2055 id=2055 data-nosnippet>2055</a>        <span class="kw">impl </span>Method {
 <a href=#2056 id=2056 data-nosnippet>2056</a>            <span class="kw">fn </span>method(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str {
 <a href=#2057 id=2057 data-nosnippet>2057</a>                <span class="kw">match </span><span class="self">self </span>{
-<a href=#2058 id=2058 data-nosnippet>2058</a>                    $(Self::<span class="macro-nonterminal">$variant </span>=&gt; <span class="macro">stringify!</span>(<span class="macro-nonterminal">$method</span>),)+
+<a href=#2058 id=2058 data-nosnippet>2058</a>                    $(<span class="self">Self</span>::<span class="macro-nonterminal">$variant </span>=&gt; <span class="macro">stringify!</span>(<span class="macro-nonterminal">$method</span>),)+
 <a href=#2059 id=2059 data-nosnippet>2059</a>                }
 <a href=#2060 id=2060 data-nosnippet>2060</a>            }
 <a href=#2061 id=2061 data-nosnippet>2061</a>            <span class="kw">fn </span>variant(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str {
 <a href=#2062 id=2062 data-nosnippet>2062</a>                <span class="kw">match </span><span class="self">self </span>{
-<a href=#2063 id=2063 data-nosnippet>2063</a>                    $(Self::<span class="macro-nonterminal">$variant </span>=&gt; <span class="macro">stringify!</span>(<span class="macro-nonterminal">$variant</span>),)+
+<a href=#2063 id=2063 data-nosnippet>2063</a>                    $(<span class="self">Self</span>::<span class="macro-nonterminal">$variant </span>=&gt; <span class="macro">stringify!</span>(<span class="macro-nonterminal">$variant</span>),)+
 <a href=#2064 id=2064 data-nosnippet>2064</a>                }
 <a href=#2065 id=2065 data-nosnippet>2065</a>            }
 <a href=#2066 id=2066 data-nosnippet>2066</a>        }

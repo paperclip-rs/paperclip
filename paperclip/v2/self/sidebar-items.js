@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"trait":["Apiv2Errors","Apiv2Operation","Apiv2Schema","Schema","TypedData"]};

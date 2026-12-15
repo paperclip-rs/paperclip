@@ -1,2 +1,2 @@
-window.ALL_CRATES = ["paperclip","paperclip_actix","paperclip_core","paperclip_macros","paperclip_ng"];
-//{"start":21,"fragment_lengths":[11,18,17,19,15]}
+window.ALL_CRATES = [{"c":"paperclip"},{"c":"paperclip_actix"},{"c":"paperclip_core"},{"c":"paperclip_macros"},{"c":"paperclip_ng"}];
+//{"start":21,"fragment_lengths":[17,24,23,25,21]}
