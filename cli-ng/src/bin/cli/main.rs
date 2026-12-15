@@ -15,7 +15,7 @@ fn from_reader_v3<R>(mut reader: R) -> Result<openapiv3::OpenAPI, Error>
 where
     R: Read,
 {
-    let mut buf = [b' '];
+    let mut buf = *b" ";
     while buf[0].is_ascii_whitespace() {
         reader.read_exact(&mut buf)?;
     }

@@ -1013,8 +1013,8 @@ impl ApiObject {
         {name}::{first_var}
     }}
 }}",
-                name = &self.name,
-                first_var = &var.name
+                name = self.name,
+                first_var = var.name
             )?;
         }
 

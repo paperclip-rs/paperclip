@@ -127,7 +127,7 @@ impl ApiObjectImpl<'_> {
         self.with_cli_cmd_and_builder(|name, builder| {
             write!(f, "\n  - {}:", name)?;
             if let Some(desc) = builder.description {
-                write!(f, "\n      about: {}", &mk_description_text(desc))?;
+                write!(f, "\n      about: {}", mk_description_text(desc))?;
             }
 
             let mut iter = builder
@@ -154,7 +154,7 @@ impl ApiObjectImpl<'_> {
 
             iter.try_for_each(|field| {
                 let field_name = field.name.to_kebab_case();
-                write!(f, "\n        - {}:", &field_name)?;
+                write!(f, "\n        - {}:", field_name)?;
                 f.write_str("\n            long: ")?;
                 f.write_str(&field_name)?;
                 if field.prop.is_required() {
@@ -162,7 +162,7 @@ impl ApiObjectImpl<'_> {
                 }
 
                 if let Some(desc) = field.desc {
-                    write!(f, "\n            help: {}", &mk_description_text(desc))?;
+                    write!(f, "\n            help: {}", mk_description_text(desc))?;
                 }
 
                 f.write_str("\n            takes_value: true")
@@ -873,7 +873,7 @@ impl SendableCodegen<'_, '_> {
 
     /// Handle field for a path parameter.
     fn handle_path_param(&mut self, field: StructField) {
-        let _ = write!(self.path_items, ", {}=self.", &field.name);
+        let _ = write!(self.path_items, ", {}=self.", field.name);
         let name = object::to_snake_case(field.name);
         if self.needs_container {
             self.path_items.push_str("inner.");
@@ -914,7 +914,7 @@ impl SendableCodegen<'_, '_> {
         let _ = write!(
             self.headers,
             "req = req.header({:?}, {});",
-            &field.name,
+            field.name,
             if is_required { &param_ref } else { "&v" }
         );
 
@@ -942,7 +942,7 @@ impl SendableCodegen<'_, '_> {
                 } else {
                     "ser.append_pair"
                 },
-                &field.name,
+                field.name,
                 if self.is_multipart { "" } else { "&" },
             );
 
@@ -958,7 +958,7 @@ impl SendableCodegen<'_, '_> {
             }}",
                 if self.needs_container { "inner." } else { "" },
                 name,
-                &field.name,
+                field.name,
             );
 
             return;
@@ -980,7 +980,7 @@ impl SendableCodegen<'_, '_> {
             } else {
                 "ser.append_pair"
             },
-            &field.name,
+            field.name,
             if self.is_multipart { "" } else { "&" },
         );
     }
@@ -996,7 +996,7 @@ impl SendableCodegen<'_, '_> {
             }}).unwrap_or_default()",
                 if self.needs_container { "inner." } else { "" },
                 name,
-                &field.name,
+                field.name,
             ));
 
             return;
@@ -1006,7 +1006,7 @@ impl SendableCodegen<'_, '_> {
             self.query.push(',');
         }
 
-        let _ = write!(self.query, "\n            ({:?}, self.", &field.name);
+        let _ = write!(self.query, "\n            ({:?}, self.", field.name);
         if self.needs_container {
             self.query.push_str("inner.");
         }
