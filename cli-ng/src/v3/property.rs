@@ -972,7 +972,7 @@ impl Property {
             openapiv3::VariantOrUnknownOrEmpty::Item(item) => match item {
                 openapiv3::StringFormat::Date => self.is_date = true,
                 openapiv3::StringFormat::DateTime => self.is_date_time = true,
-                openapiv3::StringFormat::Password => self.is_date = true,
+                openapiv3::StringFormat::Password => self.is_password = true,
                 openapiv3::StringFormat::Byte => self.is_byte = true,
                 openapiv3::StringFormat::Binary => self.is_binary = true,
             },
@@ -1022,4 +1022,42 @@ pub(crate) struct EnumValue {
 
 fn floor_log2(x: u64) -> u64 {
     65 - (x.leading_zeros() as u64)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn string_property(format: &str) -> Property {
+        let root = super::super::OpenApiV3::new(
+            serde_yaml::from_str("{openapi: 3.0.0, info: {title: t, version: '1'}, paths: {}}")
+                .unwrap(),
+            None,
+            None,
+            super::super::PackageInfo {
+                name: "t".into(),
+                version: "1".into(),
+                libname: "t".into(),
+                edition: "2021".into(),
+            },
+        )
+        .unwrap();
+        let schema: openapiv3::Schema =
+            serde_yaml::from_str(&format!("{{type: string, format: {format}}}")).unwrap();
+        Property::from_schema(&root, None, &schema, Some("p"), None)
+    }
+
+    #[test]
+    fn a_password_is_a_password() {
+        let password = string_property("password");
+        assert!(password.is_password);
+        assert!(!password.is_date);
+    }
+
+    #[test]
+    fn a_date_is_not_a_password() {
+        let date = string_property("date");
+        assert!(date.is_date);
+        assert!(!date.is_password);
+    }
 }
